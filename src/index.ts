@@ -4,6 +4,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { resolveEngine } from "./engine.js";
 import { loadDbEnvFile } from "./shared/load-env.js";
 import { SERVER_NAME, SERVER_VERSION } from "./shared/constants.js";
+import { installProcessShutdown } from "./shared/shutdown.js";
 import { createMysqlRuntime, registerMysqlTools } from "./mysql/register.js";
 import { createPostgresRuntime, registerPostgresTools } from "./postgres/register.js";
 
@@ -17,9 +18,13 @@ const server = new McpServer({
 });
 
 if (engine === "mysql") {
-  registerMysqlTools(server, createMysqlRuntime(process.env));
+  const runtime = createMysqlRuntime(process.env);
+  registerMysqlTools(server, runtime);
+  installProcessShutdown(() => runtime.pool.end());
 } else {
-  registerPostgresTools(server, createPostgresRuntime(process.env));
+  const runtime = createPostgresRuntime(process.env);
+  registerPostgresTools(server, runtime);
+  installProcessShutdown(() => runtime.pool.end());
 }
 
 const transport = new StdioServerTransport();

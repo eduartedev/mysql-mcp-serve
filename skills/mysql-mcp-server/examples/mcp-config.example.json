@@ -1,0 +1,38 @@
+{
+  "mcpServers": {
+    "mysql-mcp-server-windows": {
+      "command": "node",
+      "args": [
+        "C:/Users/YOU/AppData/Roaming/npm/node_modules/@eduartedev/mysql-mcp-server/dist/index.js"
+      ],
+      "env": {
+        "DB_ENGINE": "mysql",
+        "DB_HOST": "localhost",
+        "DB_PORT": "3306",
+        "DB_USER": "app",
+        "DB_PASSWORD": "",
+        "DB_DATABASE": "your_database",
+        "DB_ACCESS_MODE": "readonly",
+        "DB_ALLOWED_DATABASES": "your_database,analytics:ro",
+        "DB_PII_COLUMNS": ""
+      }
+    },
+    "mysql-mcp-server-macos-linux": {
+      "command": "node",
+      "args": [
+        "/opt/homebrew/lib/node_modules/@eduartedev/mysql-mcp-server/dist/index.js"
+      ],
+      "env": {
+        "DB_ENGINE": "mysql",
+        "DB_HOST": "localhost",
+        "DB_PORT": "3306",
+        "DB_USER": "app",
+        "DB_PASSWORD": "",
+        "DB_DATABASE": "your_database",
+        "DB_ACCESS_MODE": "readonly",
+        "DB_ALLOWED_DATABASES": "your_database,analytics:ro",
+        "DB_PII_COLUMNS": ""
+      }
+    }
+  }
+}

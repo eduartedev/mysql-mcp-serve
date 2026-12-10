@@ -97,16 +97,31 @@ MYSQL_PII_COLUMNS=
 
 ## Uso en Cursor
 
-### Sin clonar el repositorio (npm + npx)
+### Sin clonar el repositorio (recomendado: global + `node`)
 
-Con Node.js >= 18 instalado, en **Cursor Settings** → **MCP**:
+En Windows, `npx` suele abrir `cmd` y procesos Node de más en cada arranque del MCP. Instala una vez y apunta al entry del paquete:
+
+```bash
+npm install -g @eduartedev/mysql-mcp-server
+npm root -g
+```
+
+Usa la ruta de `npm root -g` más `/@eduartedev/mysql-mcp-server/dist/index.js`. Configúralo **una sola vez** en **Cursor Settings** → **MCP** (global), no una copia en cada proyecto.
+
+| SO | Ruta típica del entry |
+|----|------------------------|
+| Windows | `C:/Users/TU_USUARIO/AppData/Roaming/npm/node_modules/@eduartedev/mysql-mcp-server/dist/index.js` |
+| macOS (Homebrew) | `/opt/homebrew/lib/node_modules/@eduartedev/mysql-mcp-server/dist/index.js` |
+| Linux | `/usr/lib/node_modules/@eduartedev/mysql-mcp-server/dist/index.js` (o bajo `~/.nvm/...` con nvm) |
 
 ```json
 {
   "mcpServers": {
     "mysql": {
-      "command": "npx",
-      "args": ["-y", "@eduartedev/mysql-mcp-server"],
+      "command": "node",
+      "args": [
+        "/opt/homebrew/lib/node_modules/@eduartedev/mysql-mcp-server/dist/index.js"
+      ],
       "env": {
         "MYSQL_HOST": "localhost",
         "MYSQL_USER": "root",
@@ -121,7 +136,9 @@ Con Node.js >= 18 instalado, en **Cursor Settings** → **MCP**:
 }
 ```
 
-La primera vez, `npx` descarga el paquete del registry; no hace falta tener el repo en disco. Reinicia Cursor o recarga MCP tras guardar.
+Cambia `args` por la ruta de tu SO (o la de `npm root -g`). Reinicia Cursor o recarga MCP tras guardar. El proceso sale al cerrar stdin (cierra el pool); evita duplicar el mismo server por workspace.
+
+**Prueba rápida (más coste):** `"command": "npx"` con `"args": ["-y", "@eduartedev/mysql-mcp-server"]` — solo para probar, no para uso diario.
 
 ### Desarrollo local (clonando el repo)
 
@@ -241,6 +258,14 @@ Ejemplos de `SHOW` permitidos: `SHOW TABLES`, `SHOW DATABASES`, `SHOW COLUMNS`, 
 - Se bloquean comandos destructivos: `DROP`, `TRUNCATE`, `ALTER`, `CREATE`, `REPLACE`, `RENAME`, `GRANT`, `REVOKE`, `LOAD DATA`, `FLUSH`, `RESET`, `PREPARE`, etc.
 - Se bloquean variantes sensibles de `SHOW`: `SHOW GRANTS`, `SHOW VARIABLES`, `SHOW PROCESSLIST`, `SHOW MASTER/SLAVE/REPLICA STATUS`, `SHOW BINARY LOGS`, etc.
 - Se bloquean funciones peligrosas: `SLEEP()`, `BENCHMARK()`, `LOAD_FILE()`, `INTO OUTFILE`, `INTO DUMPFILE`.
+
+## Plugin de Cursor (Marketplace y cursor.directory)
+
+El repo incluye manifiestos de plugin (`.cursor-plugin/`, `mcp.json`, `.mcp.json`, `skills/`). Guía paso a paso: [PUBLISHING.es.md](PUBLISHING.es.md).
+
+- **cursor.directory:** [enviar plugin](https://cursor.directory/plugins/new?type=mcp_server) con la URL de GitHub.
+- **Cursor Marketplace:** [marketplace/publish](https://cursor.com/marketplace/publish) (revisión manual).
+- **Instalación rápida:** [Add to Cursor](https://cursor.com/install-mcp?name=mysql-mcp-server&config=eyJtY3BTZXJ2ZXJzIjp7Im15c3FsLW1jcC1zZXJ2ZXIiOnsiY29tbWFuZCI6Im5weCIsImFyZ3MiOlsiLXkiLCJAZWR1YXJ0ZWRldi9teXNxbC1tY3Atc2VydmVyIl0sImVudiI6eyJEQl9IT1NUIjoibG9jYWxob3N0IiwiREJfQUNDRVNTX01PREUiOiJyZWFkb25seSJ9fX19) (configura `DB_USER` / `DB_DATABASE` / contraseña en Cursor tras instalar).
 
 ## Comandos del proyecto
 
