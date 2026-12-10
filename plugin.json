@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mysql-mcp-server",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "MCP server for MySQL, MariaDB, and PostgreSQL with validated SQL, read-only defaults, allowlists, and PII masking.",
   "author": {
     "name": "Eduarte Dev"

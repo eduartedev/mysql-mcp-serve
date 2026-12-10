@@ -1,14 +1,33 @@
 {
   "mcpServers": {
-    "database": {
-      "command": "npx",
-      "args": ["-y", "@eduartedev/mysql-mcp-server"],
+    "database-windows": {
+      "command": "node",
+      "args": [
+        "C:/Users/YOU/AppData/Roaming/npm/node_modules/@eduartedev/mysql-mcp-server/dist/index.js"
+      ],
       "env": {
         "DB_ENGINE": "mysql",
         "DB_HOST": "localhost",
         "DB_PORT": "3306",
         "DB_USER": "app",
-        "DB_PASSWORD": "tu_password",
+        "DB_PASSWORD": "your_password",
+        "DB_DATABASE": "tienda",
+        "DB_ACCESS_MODE": "readonly",
+        "DB_ALLOWED_DATABASES": "tienda,analytics:ro",
+        "DB_PII_COLUMNS": "dni"
+      }
+    },
+    "database-macos-linux": {
+      "command": "node",
+      "args": [
+        "/opt/homebrew/lib/node_modules/@eduartedev/mysql-mcp-server/dist/index.js"
+      ],
+      "env": {
+        "DB_ENGINE": "mysql",
+        "DB_HOST": "localhost",
+        "DB_PORT": "3306",
+        "DB_USER": "app",
+        "DB_PASSWORD": "your_password",
         "DB_DATABASE": "tienda",
         "DB_ACCESS_MODE": "readonly",
         "DB_ALLOWED_DATABASES": "tienda,analytics:ro",
@@ -16,13 +35,15 @@
       }
     },
     "database-postgres-example": {
-      "command": "npx",
-      "args": ["-y", "@eduartedev/mysql-mcp-server"],
+      "command": "node",
+      "args": [
+        "/usr/lib/node_modules/@eduartedev/mysql-mcp-server/dist/index.js"
+      ],
       "env": {
         "DB_HOST": "localhost",
         "DB_PORT": "5432",
         "DB_USER": "postgres",
-        "DB_PASSWORD": "tu_password",
+        "DB_PASSWORD": "your_password",
         "DB_DATABASE": "app",
         "DB_SCHEMA": "public",
         "DB_ACCESS_MODE": "readonly",

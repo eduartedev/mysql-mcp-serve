@@ -97,16 +97,31 @@ MYSQL_PII_COLUMNS=
 
 ## Uso en Cursor
 
-### Sin clonar el repositorio (npm + npx)
+### Sin clonar el repositorio (recomendado: global + `node`)
 
-Con Node.js >= 18 instalado, en **Cursor Settings** → **MCP**:
+En Windows, `npx` suele abrir `cmd` y procesos Node de más en cada arranque del MCP. Instala una vez y apunta al entry del paquete:
+
+```bash
+npm install -g @eduartedev/mysql-mcp-server
+npm root -g
+```
+
+Usa la ruta de `npm root -g` más `/@eduartedev/mysql-mcp-server/dist/index.js`. Configúralo **una sola vez** en **Cursor Settings** → **MCP** (global), no una copia en cada proyecto.
+
+| SO | Ruta típica del entry |
+|----|------------------------|
+| Windows | `C:/Users/TU_USUARIO/AppData/Roaming/npm/node_modules/@eduartedev/mysql-mcp-server/dist/index.js` |
+| macOS (Homebrew) | `/opt/homebrew/lib/node_modules/@eduartedev/mysql-mcp-server/dist/index.js` |
+| Linux | `/usr/lib/node_modules/@eduartedev/mysql-mcp-server/dist/index.js` (o bajo `~/.nvm/...` con nvm) |
 
 ```json
 {
   "mcpServers": {
     "mysql": {
-      "command": "npx",
-      "args": ["-y", "@eduartedev/mysql-mcp-server"],
+      "command": "node",
+      "args": [
+        "/opt/homebrew/lib/node_modules/@eduartedev/mysql-mcp-server/dist/index.js"
+      ],
       "env": {
         "MYSQL_HOST": "localhost",
         "MYSQL_USER": "root",
@@ -121,7 +136,9 @@ Con Node.js >= 18 instalado, en **Cursor Settings** → **MCP**:
 }
 ```
 
-La primera vez, `npx` descarga el paquete del registry; no hace falta tener el repo en disco. Reinicia Cursor o recarga MCP tras guardar.
+Cambia `args` por la ruta de tu SO (o la de `npm root -g`). Reinicia Cursor o recarga MCP tras guardar. El proceso sale al cerrar stdin (cierra el pool); evita duplicar el mismo server por workspace.
+
+**Prueba rápida (más coste):** `"command": "npx"` con `"args": ["-y", "@eduartedev/mysql-mcp-server"]` — solo para probar, no para uso diario.
 
 ### Desarrollo local (clonando el repo)
 
