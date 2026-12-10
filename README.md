@@ -97,16 +97,31 @@ MYSQL_PII_COLUMNS=
 
 ## Using in Cursor
 
-### Without cloning the repository (npm + npx)
+### Without cloning the repository (recommended: global + `node`)
 
-With Node.js >= 18 installed, in **Cursor Settings** → **MCP**:
+Prefer this for lower CPU/RAM on Windows: `npx` starts `cmd` + extra Node processes on every MCP launch. Install once and point Cursor at the package entry:
+
+```bash
+npm install -g @eduartedev/mysql-mcp-server
+npm root -g
+```
+
+Use the path printed by `npm root -g` plus `/@eduartedev/mysql-mcp-server/dist/index.js`. Configure **once** in **Cursor Settings** → **MCP** (global), not a copy in every project.
+
+| OS | Typical entry path |
+|----|--------------------|
+| Windows | `C:/Users/YOU/AppData/Roaming/npm/node_modules/@eduartedev/mysql-mcp-server/dist/index.js` |
+| macOS (Homebrew) | `/opt/homebrew/lib/node_modules/@eduartedev/mysql-mcp-server/dist/index.js` |
+| Linux | `/usr/lib/node_modules/@eduartedev/mysql-mcp-server/dist/index.js` (or under `~/.nvm/...` with nvm) |
 
 ```json
 {
   "mcpServers": {
     "mysql": {
-      "command": "npx",
-      "args": ["-y", "@eduartedev/mysql-mcp-server"],
+      "command": "node",
+      "args": [
+        "/opt/homebrew/lib/node_modules/@eduartedev/mysql-mcp-server/dist/index.js"
+      ],
       "env": {
         "MYSQL_HOST": "localhost",
         "MYSQL_USER": "root",
@@ -121,7 +136,9 @@ With Node.js >= 18 installed, in **Cursor Settings** → **MCP**:
 }
 ```
 
-The first time, `npx` downloads the package from the registry; you do not need the repo on disk. Restart Cursor or reload MCP after saving.
+Swap `args` for your OS path from the table (or `npm root -g`). Restart Cursor or reload MCP after saving. The process exits when Cursor closes stdio (pool closed); avoid leaving stale instances by not duplicating the same server per workspace.
+
+**Quick try (higher overhead):** `"command": "npx"` with `"args": ["-y", "@eduartedev/mysql-mcp-server"]` — fine for a one-off test, not for daily use.
 
 ### Local development (clone the repo)
 

@@ -15,6 +15,7 @@ Guide agents that use `@eduartedev/mysql-mcp-server` to configure MCP safely, di
 
 | Need | Open |
 |------|------|
+| **Setup para agentes (bajo consumo)** | `examples/agent-setup.md` |
 | Env vars / TLS / allowlist | `references/environment-variables.md` |
 | Allowed SQL, caps, blocked ops | `references/allowed-sql-and-limits.md` |
 | Cursor MCP JSON samples | `examples/mcp-config.example.json` |
@@ -26,9 +27,10 @@ Guide agents that use `@eduartedev/mysql-mcp-server` to configure MCP safely, di
 1. Prefer `DB_*` keys. Treat `MYSQL_*` / `POSTGRES_*` as fallbacks (`DB_*` wins).
 2. Never put real passwords, PEM contents, or tokens in chat or skill files. Use client env / `.env` on disk.
 3. Default to `DB_ACCESS_MODE=readonly`. Enable writes only if the user explicitly asks.
-4. Prefer `npx -y @eduartedev/mysql-mcp-server` unless the user is developing the package locally.
+4. For setup, follow `examples/agent-setup.md`: global install + `command: "node"` + path to `dist/index.js`. One global MCP entry. Use `npx -y` only for a one-off test (extra `cmd`/Node on Windows).
 5. After any MCP env change, tell the user to restart / reload MCP.
 6. Do not use the `mysql`/`psql` shell for routine work when the MCP tools are available.
+7. If the user reports many Node/CMD processes, remove duplicated/`npx` MCP configs first; then confirm they use `node` + a single global server.
 
 ## Engine and tools
 
